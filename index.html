@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>اختبار اللغة الإنجليزية - تحديد المستوى CEFR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tv-green: #006747;
+            --dark-grey: #333333;
+            --light-grey: #f4f4f4;
+            --white: #ffffff;
+            --accent: #00a86b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light-grey);
+            color: var(--dark-grey);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            padding: 30px 35px 45px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-align: center;
+            color: var(--tv-green);
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .sub {
+            text-align: center;
+            color: #5a6e7a;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e0e7ed;
+            padding-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .intro-box {
+            background: #f0f9f4;
+            padding: 20px 25px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            border-right: 6px solid var(--tv-green);
+        }
+
+        .intro-box h3 {
+            color: var(--tv-green);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .level-badge {
+            display: inline-block;
+            background: var(--tv-green);
+            color: white;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+
+        .question-card {
+            background: #fefefe;
+            border-radius: 20px;
+            padding: 18px 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f0;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: #1a3a2f;
+            direction: ltr;
+            text-align: left;
+            font-family: monospace;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: var(--light-grey);
+            padding: 10px 15px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #d0dbd5;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #2c4b3e;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .option.selected {
+            background: var(--tv-green);
+            border-color: var(--tv-green);
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,103,71,0.25);
+        }
+
+        .option:hover:not(.selected) {
+            background: #e2eae6;
+            border-color: var(--accent);
+        }
+
+        .progress-bar-container {
+            background: #e0e8e3;
+            border-radius: 30px;
+            height: 10px;
+            margin: 20px 0 28px;
+        }
+
+        .progress-fill {
+            background: var(--tv-green);
+            width: 0%;
+            height: 10px;
+            border-radius: 30px;
+            transition: width 0.25s ease;
+        }
+
+        .btn {
+            background: var(--tv-green);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 20px;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: scale(0.98);
+        }
+
+        .result-area {
+            background: #f4faf7;
+            border-radius: 28px;
+            padding: 24px;
+            margin-top: 35px;
+            display: none;
+            border-right: 8px solid var(--tv-green);
+        }
+
+        .result-level {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--tv-green);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .level-description {
+            background: white;
+            border-radius: 20px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border: 1px solid #d9e5df;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            font-size: 0.75rem;
+            color: #7f8c8d;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .reset-btn {
+            background: #5f7b6e;
+            margin-top: 12px;
+        }
+
+        .reset-btn:hover {
+            background: #3e5a4d;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            .question-text { font-size: 0.9rem; }
+            .option { font-size: 0.85rem; }
+            h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📘 اختبار اللغة الإنجليزية</h1>
+    <div class="sub">تحديد المستوى وفق الإطار الأوروبي المرجعي (CEFR)</div>
+
+    <div class="intro-box">
+        <h3>🌍 ما هو هذا الاختبار؟</h3>
+        <p>هذا اختبار معتمد عالمياً وفق <strong>الإطار الأوروبي المرجعي الموحد للغات (CEFR)</strong>. يتكون من 30 سؤالاً تغطي القواعد والمفردات من المستوى A1 (مبتدئ) إلى C2 (متقدم). بعد الإجابة، سنحدد مستواك بدقة مع وصف تفصيلي لكل مستوى.</p>
+        <p style="margin-top: 10px;">📌 <strong>المستويات:</strong> <span class="level-badge">A1</span> <span class="level-badge">A2</span> <span class="level-badge">B1</span> <span class="level-badge">B2</span> <span class="level-badge">C1</span> <span class="level-badge">C2</span></p>
+    </div>
+
+    <div class="progress-bar-container">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button class="btn" id="submitBtn">📊 احسب مستواي</button>
+    <div id="resultContainer" class="result-area"></div>
+    <button class="btn reset-btn" id="resetBtn" style="display:none;">🔄 إعادة الاختبار</button>
+    <footer>اختر الإجابة الصحيحة لكل سؤال • 30 سؤالاً • نتائج فورية وموثوقة</footer>
+</div>
+
+<script>
+    // أسئلة اختبار CEFR (30 سؤالاً) - المستويات A1 إلى C2
+    const questions = [
+        // A1-A2 (أسئلة 1-10)
+        { text: "1. She _______ to school every day.", options: ["go", "goes", "going", "went"], correct: "goes", level: "A1" },
+        { text: "2. I _______ a new car last week.", options: ["buy", "bought", "buys", "buying"], correct: "bought", level: "A1" },
+        { text: "3. There aren't _______ apples left.", options: ["some", "any", "no", "a"], correct: "any", level: "A1" },
+        { text: "4. My brother is _______ than me.", options: ["tall", "taller", "the tallest", "more tall"], correct: "taller", level: "A1" },
+        { text: "5. _______ you like ice cream?", options: ["Does", "Do", "Is", "Are"], correct: "Do", level: "A1" },
+        { text: "6. He _______ to the party because he was ill.", options: ["didn't come", "not came", "didn't came", "no come"], correct: "didn't come", level: "A2" },
+        { text: "7. This is the _______ movie I've ever seen.", options: ["most boring", "boringest", "more boring", "boring"], correct: "most boring", level: "A2" },
+        { text: "8. If it rains tomorrow, we _______ at home.", options: ["stay", "will stay", "stayed", "would stay"], correct: "will stay", level: "A2" },
+        { text: "9. She speaks English _______ than her brother.", options: ["more fluently", "fluently", "most fluently", "fluent"], correct: "more fluently", level: "A2" },
+        { text: "10. I'm looking forward _______ you soon.", options: ["to see", "seeing", "to seeing", "see"], correct: "to seeing", level: "A2" },
+        // B1-B2 (أسئلة 11-20)
+        { text: "11. By the time we arrived, the movie _______.", options: ["started", "had started", "has started", "was starting"], correct: "had started", level: "B1" },
+        { text: "12. She advised me _______ a doctor.", options: ["to see", "seeing", "see", "saw"], correct: "to see", level: "B1" },
+        { text: "13. It's high time you _______ working harder.", options: ["start", "started", "have started", "will start"], correct: "started", level: "B1" },
+        { text: "14. He _______ in London for five years before he moved to Paris.", options: ["has lived", "had lived", "lived", "was living"], correct: "had lived", level: "B1" },
+        { text: "15. The teacher made us _______ the exercise again.", options: ["do", "to do", "doing", "did"], correct: "do", level: "B2" },
+        { text: "16. _______ the rain, we went for a walk.", options: ["Despite", "Although", "In spite", "Even though"], correct: "Despite", level: "B2" },
+        { text: "17. She is _______ a talented musician that everyone admires her.", options: ["so", "such", "very", "too"], correct: "such", level: "B2" },
+        { text: "18. I wish I _______ more time to travel.", options: ["have", "had", "would have", "have had"], correct: "had", level: "B2" },
+        { text: "19. The committee _______ agreed on the final proposal.", options: ["has", "have", "is", "are"], correct: "has", level: "B2" },
+        { text: "20. Not until the bell rang _______ to leave.", options: ["students were allowed", "were students allowed", "allowed students", "did students allow"], correct: "were students allowed", level: "B2" },
+        // C1-C2 (أسئلة 21-30)
+        { text: "21. Had it not been for your help, I _______ succeeded.", options: ["would have never", "would never have", "never would have", "had never"], correct: "would never have", level: "C1" },
+        { text: "22. The CEO is known for _______ decisions without hesitation.", options: ["making", "make", "to make", "made"], correct: "making", level: "C1" },
+        { text: "23. The new policy is _______ to increase productivity.", options: ["intended", "intending", "intent", "intention"], correct: "intended", level: "C1" },
+        { text: "24. Scarcely _______ the house when the storm broke.", options: ["had we left", "we had left", "did we leave", "we left"], correct: "had we left", level: "C1" },
+        { text: "25. Her argument was so _______ that no one could refute it.", options: ["cogent", "vague", "ambiguous", "superficial"], correct: "cogent", level: "C2" },
+        { text: "26. The professor has a _______ knowledge of ancient languages.", options: ["profound", "shallow", "negligible", "superficial"], correct: "profound", level: "C2" },
+        { text: "27. The two theories are _______ different from each other.", options: ["fundamentally", "slightly", "marginally", "trivially"], correct: "fundamentally", level: "C2" },
+        { text: "28. He tends to _______ his achievements, which annoys his colleagues.", options: ["downplay", "exaggerate", "understate", "minimize"], correct: "exaggerate", level: "C2" },
+        { text: "29. The government's response to the crisis was _______ at best.", options: ["inept", "skilled", "adept", "proficient"], correct: "inept", level: "C2" },
+        { text: "30. The novel provides a _______ insight into the human condition.", options: ["profound", "shallow", "banal", "trite"], correct: "profound", level: "C2" }
+    ];
+
+    // تخزين إجابات المستخدم (القيمة المختارة كنص)
+    let userAnswers = new Array(questions.length).fill(null);
+
+    // بيانات وصف المستويات
+    const levelDescriptions = {
+        "A1": { name: "مبتدئ (A1)", desc: "يمكنك فهم واستخدام عبارات يومية بسيطة. تقديم نفسك وأساسيات التواصل." },
+        "A2": { name: "ما قبل المتوسط (A2)", desc: "تفهم جملًا شائعة عن مواضيع مألوفة. تستطيع التواصل في مهام روتينية بسيطة." },
+        "B1": { name: "متوسط (B1)", desc: "تستطيع التعامل مع معظم مواقف السفر. تصف تجاربك وأحداثك وأهدافك." },
+        "B2": { name: "فوق المتوسط (B2)", desc: "تتفاعل بطلاقة مع الناطقين الأصليين. تفهم أفكار نصوص معقدة." },
+        "C1": { name: "متقدم (C1)", desc: "تفهم نصوصًا طويلة وصعبة. تعبر بطلاقة وعفوية دون بحث عن تعابير." },
+        "C2": { name: "متمكن (C2)", desc: "تفهم كل شيء تقريبًا. تلخص وتعيد صياغة المعلومات بدقة." }
+    };
+
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        if (!container) return;
+        let html = '';
+        questions.forEach((q, idx) => {
+            const selectedVal = userAnswers[idx];
+            html += `
+                <div class="question-card" data-qidx="${idx}">
+                    <div class="question-text">${q.text}</div>
+                    <div class="options">
+                        ${q.options.map(opt => `
+                            <div class="option ${selectedVal === opt ? 'selected' : ''}" data-opt="${opt}">${opt}</div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+        attachEvents();
+        updateProgress();
+    }
+
+    function attachEvents() {
+        document.querySelectorAll('.question-card').forEach(card => {
+            const qidx = parseInt(card.getAttribute('data-qidx'));
+            const optionsDivs = card.querySelectorAll('.option');
+            optionsDivs.forEach(optDiv => {
+                optDiv.addEventListener('click', () => {
+                    const selected = optDiv.getAttribute('data-opt');
+                    userAnswers[qidx] = selected;
+                    optionsDivs.forEach(od => od.classList.remove('selected'));
+                    optDiv.classList.add('selected');
+                    updateProgress();
+                });
+            });
+        });
+    }
+
+    function updateProgress() {
+        const answeredCount = userAnswers.filter(a => a !== null).length;
+        const percent = (answeredCount / questions.length) * 100;
+        const progressFill = document.getElementById('progressFill');
+        if (progressFill) progressFill.style.width = percent + '%';
+    }
+
+    function computeResult() {
+        // التحقق من الإجابة على جميع الأسئلة
+        if (userAnswers.some(a => a === null)) {
+            alert(`⚠️ لم تكمل جميع الأسئلة! أجب عن ${userAnswers.filter(a => a === null).length} سؤالاً متبقياً.`);
+            return false;
+        }
+
+        // حساب النتيجة: لكل سؤال، إذا كانت الإجابة صحيحة +1
+        let score = 0;
+        questions.forEach((q, idx) => {
+            if (userAnswers[idx] === q.correct) score++;
+        });
+
+        // تحديد المستوى بناءً على عدد الإجابات الصحيحة (30 سؤال)
+        let level = '';
+        if (score <= 9) level = 'A1';
+        else if (score <= 14) level = 'A2';
+        else if (score <= 19) level = 'B1';
+        else if (score <= 24) level = 'B2';
+        else if (score <= 27) level = 'C1';
+        else level = 'C2';
+
+        const levelInfo = levelDescriptions[level];
+        const percentCorrect = Math.round((score / questions.length) * 100);
+
+        // عرض النتيجة
+        const resultHtml = `
+            <div class="result-level">🎯 مستواك: ${levelInfo.name} (${level})</div>
+            <div style="text-align:center; font-size:1.2rem; margin:10px 0;">✅ ${score} من 30 إجابة صحيحة (${percentCorrect}%)</div>
+            <div class="level-description">
+                <strong>📖 الوصف:</strong> ${levelInfo.desc}
+            </div>
+            <div class="level-description">
+                <strong>💡 ماذا يعني هذا؟</strong><br>
+                يمكنك الآن البحث عن وظائف أو دورات تعليمية تناسب مستواك. ننصحك بالاطلاع على اختبارات أكثر تفصيلاً (IELTS, TOEFL) للحصول على شهادة رسمية إذا احتجت.
+            </div>
+        `;
+        const resultDiv = document.getElementById('resultContainer');
+        if (resultDiv) {
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = resultHtml;
+        }
+        document.getElementById('resetBtn').style.display = 'block';
+        document.getElementById('submitBtn').style.display = 'none';
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return true;
+    }
+
+    function resetTest() {
+        userAnswers.fill(null);
+        renderQuestions();
+        document.getElementById('resultContainer').style.display = 'none';
+        document.getElementById('resetBtn').style.display = 'none';
+        document.getElementById('submitBtn').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderQuestions();
+        const submitBtn = document.getElementById('submitBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        if (submitBtn) submitBtn.addEventListener('click', computeResult);
+        if (resetBtn) resetBtn.addEventListener('click', resetTest);
+    });
+</script>
+</body>
+</html>
